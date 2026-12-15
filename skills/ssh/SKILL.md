@@ -144,6 +144,17 @@ When you start a dev server on the workspace, offer to forward its port:
 runcode forward 5173
 ```
 
+Port addresses (`https://<port>-<name>.ws.runcode.io`) need sign-in: the user
+can open one in their own browser (one sign-in per address), but your own HTTP
+requests can't sign in and get `401`. Check a server yourself with
+`runcode exec -- curl -s localhost:<port>` or through `runcode forward <port>`,
+and give the user the port address to open.
+
+Make a port public only when the user asks for it in this conversation:
+`runcode port public <port> --yes` (anyone with the link can then open it).
+Never make a port public on your own to get past sign-in. `runcode port list`
+shows the public ones; `runcode port private <port>` undoes it.
+
 On Windows, `forward` may print a manual `ssh -L` command because persistent SSH
 masters are POSIX-only; relay that command to the user instead of retrying.
 
